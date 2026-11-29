@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Patient,Doctor,Appointment
 from .forms import PatientForm, DoctorForm, AppointmentForm
+from django.contrib.auth import login
+from .forms import PatientRegisterForm, DoctorRegisterForm
 
 def patient_list(request):
     patients = Patient.objects.all()
@@ -57,3 +59,25 @@ def appointment_add(request):
     else:
         form = AppointmentForm()
     return render(request, 'fitcare/appointment_form.html', {'form': form})
+def register_patient(request):
+    if request.method == 'POST':
+        form = PatientRegisterForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('patient_list')
+    else:
+        form = PatientRegisterForm()
+    return render(request, 'fitcare/register.html', {'form': form, 'title': 'Patient Registration'})
+
+
+def register_doctor(request):
+    if request.method == 'POST':
+        form = DoctorRegisterForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('doctor_list')
+    else:
+        form = DoctorRegisterForm()
+    return render(request, 'fitcare/register.html', {'form': form, 'title': 'Doctor Registration'})

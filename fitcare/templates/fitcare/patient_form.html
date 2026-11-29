@@ -8,12 +8,7 @@
     <link rel="stylesheet" href="{% static 'fitcare/style.css' %}">
 </head>
 <body>
-    <div class="topbar">
-        <span class="brand">FitCare</span>
-        <a class="active" href="{% url 'patient_list' %}">Patients</a>
-        <a href="{% url 'doctor_list' %}">Doctors</a>
-        <a href="{% url 'appointment_list' %}">Appointments</a>
-    </div>
+    {% include 'fitcare/navbar.html' %}
     <div class="container">
         <div class="header"><h1>Patient Form</h1></div>
         <form method="post">

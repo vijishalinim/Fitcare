@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from django.contrib.auth import views as auth_views
 urlpatterns = [
     path('patients/',views.patient_list,name='patient_list'),
     path('patients/add/', views.patient_add, name='patient_add'),
@@ -9,4 +10,8 @@ urlpatterns = [
     path('doctors/add/', views.doctor_add, name='doctor_add'),
     path('appointments/', views.appointment_list, name='appointment_list'),
     path('appointments/add/', views.appointment_add, name='appointment_add'),
+    path('register/patient/', views.register_patient, name='register_patient'),
+    path('register/doctor/', views.register_doctor, name='register_doctor'),
+    path('login/', auth_views.LoginView.as_view(template_name='fitcare/login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
 ]

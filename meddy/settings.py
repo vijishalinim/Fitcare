@@ -51,6 +51,8 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'meddy.urls'
+LOGIN_REDIRECT_URL = 'patient_list'
+LOGOUT_REDIRECT_URL = 'login'
 
 TEMPLATES = [
     {

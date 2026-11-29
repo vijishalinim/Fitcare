@@ -1,0 +1,20 @@
+<div class="topbar">
+    <span class="brand">FitCare</span>
+    <a class="{% if request.resolver_match.url_name == 'patient_list' %}active{% endif %}" href="{% url 'patient_list' %}">Patients</a>
+    <a class="{% if request.resolver_match.url_name == 'doctor_list' %}active{% endif %}" href="{% url 'doctor_list' %}">Doctors</a>
+    <a class="{% if request.resolver_match.url_name == 'appointment_list' %}active{% endif %}" href="{% url 'appointment_list' %}">Appointments</a>
+
+    <div class="topbar-right">
+        {% if user.is_authenticated %}
+            <span class="welcome">Hi, {{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-light">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register_patient' %}">Patient Register</a>
+            <a href="{% url 'register_doctor' %}">Doctor Register</a>
+        {% endif %}
+    </div>
+</div>
