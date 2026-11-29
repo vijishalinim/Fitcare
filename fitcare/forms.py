@@ -1,5 +1,5 @@
 from django import forms
-from .models import Patient, Appointment
+from .models import Patient,Doctor, Appointment
 
 class PatientForm(forms.ModelForm):
     class Meta:
@@ -13,3 +13,7 @@ class AppointmentForm(forms.ModelForm):
             'date': forms.DateInput(attrs={'type': 'date'}),
             'time': forms.TimeInput(attrs={'type': 'time'}),
         }
+class DoctorForm(forms.ModelForm):
+    class Meta:
+        model = Doctor
+        fields = ['name', 'specialization', 'phone', 'is_available']

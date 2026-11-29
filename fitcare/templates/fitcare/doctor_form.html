@@ -1,0 +1,15 @@
+{% extends 'fitcare/base.html' %}
+
+{% block title %}Add Doctor - FitCare{% endblock %}
+
+{% block content %}
+<h1>Add Doctor</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<a href="{% url 'doctor_list' %}">Back to list</a>
+<a href="{% url 'doctor_add' %}">+ Add Doctor</a>
+<br><br>
+{% endblock %}
