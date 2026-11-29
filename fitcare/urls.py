@@ -5,4 +5,5 @@ urlpatterns = [
     path('patients/add/', views.patient_add, name='patient_add'),
     path('patients/<int:pk>/edit/', views.patient_edit, name='patient_edit'),
     path('patients/<int:pk>/delete/', views.patient_delete, name='patient_delete'),
+    path('doctors/', views.doctor_list, name='doctor_list'),
 ]
