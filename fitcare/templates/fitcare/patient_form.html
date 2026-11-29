@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Form - FitCare</title>
+</head>
+<body>
+    <h1>Patient Form</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+    <a href="{% url 'patient_list' %}">Back to list</a>
+</body>
+</html>
