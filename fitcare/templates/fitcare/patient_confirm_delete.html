@@ -1,15 +1,29 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Delete Patient - FitCare</title>
+    <link rel="stylesheet" href="{% static 'fitcare/style.css' %}">
 </head>
 <body>
-    <h1>Delete Patient</h1>
-    <p>Are you sure you want to delete {{ patient.name }}?</p>
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit">Yes, delete</button>
-    </form>
-    <a href="{% url 'patient_list' %}">Cancel</a>
+    <div class="topbar">
+        <span class="brand">FitCare</span>
+        <a class="active" href="{% url 'patient_list' %}">Patients</a>
+        <a href="{% url 'doctor_list' %}">Doctors</a>
+        <a href="{% url 'appointment_list' %}">Appointments</a>
+    </div>
+    <div class="container">
+        <div class="header"><h1>Delete Patient</h1></div>
+        <p>Are you sure you want to delete <strong>{{ patient.name }}</strong>?</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="actions">
+                <button type="submit" class="btn-danger">Yes, delete</button>
+                <a class="btn btn-light" href="{% url 'patient_list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
 </body>
 </html>

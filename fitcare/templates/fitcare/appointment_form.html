@@ -1,15 +1,29 @@
-{% extends 'fitcare/base.html' %}
-
-{% block title %}Book Appointment - FitCare{% endblock %}
-
-{% block content %}
-<h1>Book Appointment</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Save</button>
-</form>
-<a href="{% url 'appointment_list' %}">Back to list</a>
-<a href="{% url 'appointment_add' %}">+ Book Appointment</a>
-<br><br>
-{% endblock %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book Appointment - FitCare</title>
+    <link rel="stylesheet" href="{% static 'fitcare/style.css' %}">
+</head>
+<body>
+    <div class="topbar">
+        <span class="brand">FitCare</span>
+        <a href="{% url 'patient_list' %}">Patients</a>
+        <a href="{% url 'doctor_list' %}">Doctors</a>
+        <a class="active" href="{% url 'appointment_list' %}">Appointments</a>
+    </div>
+    <div class="container">
+        <div class="header"><h1>Book Appointment</h1></div>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="actions">
+                <button type="submit">Save</button>
+                <a class="btn btn-light" href="{% url 'appointment_list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

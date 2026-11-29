@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #eef3f9; color: #1f2937; }
+
+.topbar { background: linear-gradient(90deg, #0d6efd, #0a3fa8); padding: 0 28px; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.brand { color: white; font-size: 22px; font-weight: 700; margin-right: 28px; padding: 16px 0; }
+.topbar a { color: #dbe8ff; text-decoration: none; font-weight: 500; padding: 18px 14px; }
+.topbar a:hover, .topbar a.active { color: white; background: rgba(255,255,255,0.15); }
+
+.container { max-width: 1000px; margin: 28px auto; padding: 28px; background: white; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+h1 { margin: 0; color: #0a3fa8; font-size: 26px; }
+
+.btn, button { display: inline-block; background: #0d6efd; color: white; border: none; padding: 9px 18px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; }
+.btn:hover, button:hover { background: #0a58ca; }
+.btn-danger { background: #dc3545; }
+.btn-danger:hover { background: #b02a37; }
+.btn-light { background: #e5e7eb; color: #374151; }
+.btn-light:hover { background: #d1d5db; }
+.btn-sm { padding: 5px 12px; font-size: 13px; }
+
+table { width: 100%; border-collapse: collapse; }
+th { background: #f1f5fb; color: #0a3fa8; text-align: left; padding: 12px; font-size: 14px; border-bottom: 2px solid #d6e2f5; }
+td { padding: 12px; border-bottom: 1px solid #e5eaf2; }
+tr:hover td { background: #f7faff; }
+.empty { text-align: center; color: #6b7280; padding: 30px; }
+
+.badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-green { background: #d1fae5; color: #065f46; }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-blue { background: #dbeafe; color: #1e40af; }
+
+form p { margin: 16px 0; }
+form label { display: block; font-weight: 600; margin-bottom: 6px; }
+form input[type=text], form input[type=number], form input[type=date], form input[type=time], form select, form textarea {
+    width: 100%; max-width: 420px; padding: 10px; border: 1px solid #c4cdd8; border-radius: 8px; font-size: 14px;
+}
+form input:focus, form select:focus, form textarea:focus { outline: 2px solid #9ec5fe; border-color: #0d6efd; }
+.actions { margin-top: 22px; }

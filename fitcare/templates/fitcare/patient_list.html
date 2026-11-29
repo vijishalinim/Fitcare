@@ -1,30 +1,40 @@
-{% extends 'fitcare/base.html' %}
-
-{% block title %}Patients - FitCare{% endblock %}
-
-{% block content %}
-<h1>Patients</h1>
-<a href="{% url 'patient_add' %}">+ Add Patient</a>
-<br><br>
-<table border="1" cellpadding="8">
-    <tr>
-        <th>Name</th>
-        <th>Age</th>
-        <th>Phone</th>
-        <th>Actions</th>
-    </tr>
-    {% for patient in patients %}
-    <tr>
-        <td>{{ patient.name }}</td>
-        <td>{{ patient.age }}</td>
-        <td>{{ patient.phone }}</td>
-        <td>
-            <a href="{% url 'patient_edit' patient.pk %}">Edit</a> |
-            <a href="{% url 'patient_delete' patient.pk %}">Delete</a>
-        </td>
-    </tr>
-    {% empty %}
-    <tr><td colspan="4">No patients yet.</td></tr>
-    {% endfor %}
-</table>
-{% endblock %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Patients - FitCare</title>
+    <link rel="stylesheet" href="{% static 'fitcare/style.css' %}">
+</head>
+<body>
+    <div class="topbar">
+        <span class="brand">FitCare</span>
+        <a class="active" href="{% url 'patient_list' %}">Patients</a>
+        <a href="{% url 'doctor_list' %}">Doctors</a>
+        <a href="{% url 'appointment_list' %}">Appointments</a>
+    </div>
+    <div class="container">
+        <div class="header">
+            <h1>Patients</h1>
+            <a class="btn" href="{% url 'patient_add' %}">+ Add Patient</a>
+        </div>
+        <table>
+            <tr><th>Name</th><th>Age</th><th>Phone</th><th>Actions</th></tr>
+            {% for patient in patients %}
+            <tr>
+                <td>{{ patient.name }}</td>
+                <td>{{ patient.age }}</td>
+                <td>{{ patient.phone }}</td>
+                <td>
+                    <a class="btn btn-sm" href="{% url 'patient_edit' patient.pk %}">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="{% url 'patient_delete' patient.pk %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="empty">No patients yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
