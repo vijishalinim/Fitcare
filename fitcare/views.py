@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Patient,Doctor
+from .models import Patient,Doctor,Appointment
 from .forms import PatientForm
 
 def patient_list(request):
@@ -36,3 +36,6 @@ def patient_delete(request, pk):
 def doctor_list(request):
     doctors = Doctor.objects.all()
     return render(request, 'fitcare/doctor_list.html', {'doctors': doctors})
+def appointment_list(request):
+    appointments = Appointment.objects.select_related('patient', 'doctor')
+    return render(request, 'fitcare/appointment_list.html', {'appointments': appointments})
