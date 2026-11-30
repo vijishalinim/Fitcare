@@ -1,12 +1,42 @@
+from datetime import date
+
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from .models import Patient,Doctor, Appointment
+from .models import Patient, Doctor, Appointment
+
 
 class PatientForm(forms.ModelForm):
     class Meta:
         model = Patient
         fields = ['name', 'age', 'phone']
-class AppointmentForm(forms.ModelForm):
+
+
+class DoctorForm(forms.ModelForm):
+    class Meta:
+        model = Doctor
+        fields = ['name', 'specialization', 'phone', 'is_available']
+
+
+class BookingRulesMixin:
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['doctor'].queryset = Doctor.objects.filter(is_available=True)
+
+    def clean(self):
+        cleaned = super().clean()
+        doctor = cleaned.get('doctor')
+        day = cleaned.get('date')
+        time = cleaned.get('time')
+        if day and day < date.today():
+            raise forms.ValidationError("You cannot book an appointment in the past.")
+        if doctor and day and time:
+            clash = Appointment.objects.filter(doctor=doctor, date=day, time=time).exclude(status='cancelled')
+            if clash.exists():
+                raise forms.ValidationError("This doctor is already booked at that time. Please choose another time.")
+        return cleaned
+
+
+class AppointmentForm(BookingRulesMixin, forms.ModelForm):
     class Meta:
         model = Appointment
         fields = ['patient', 'doctor', 'date', 'time', 'reason']
@@ -14,10 +44,18 @@ class AppointmentForm(forms.ModelForm):
             'date': forms.DateInput(attrs={'type': 'date'}),
             'time': forms.TimeInput(attrs={'type': 'time'}),
         }
-class DoctorForm(forms.ModelForm):
+
+
+class PatientBookingForm(BookingRulesMixin, forms.ModelForm):
     class Meta:
-        model = Doctor
-        fields = ['name', 'specialization', 'phone', 'is_available']
+        model = Appointment
+        fields = ['doctor', 'date', 'time', 'reason']
+        widgets = {
+            'date': forms.DateInput(attrs={'type': 'date'}),
+            'time': forms.TimeInput(attrs={'type': 'time'}),
+        }
+
+
 class PatientRegisterForm(UserCreationForm):
     name = forms.CharField(max_length=100)
     age = forms.IntegerField(min_value=0)
@@ -48,11 +86,3 @@ class DoctorRegisterForm(UserCreationForm):
             phone=self.cleaned_data['phone'],
         )
         return user
-class PatientBookingForm(forms.ModelForm):
-    class Meta:
-        model = Appointment
-        fields = ['doctor', 'date', 'time', 'reason']
-        widgets = {
-            'date': forms.DateInput(attrs={'type': 'date'}),
-            'time': forms.TimeInput(attrs={'type': 'time'}),
-        }

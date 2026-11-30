@@ -3,12 +3,14 @@ from .models import Patient,Doctor,Appointment
 from .forms import PatientForm, DoctorForm, AppointmentForm
 from .forms import PatientForm, DoctorForm, AppointmentForm, PatientBookingForm, PatientRegisterForm, DoctorRegisterForm
 from django.contrib.auth import login
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required,user_passes_test
 
+staff_required = user_passes_test(lambda u: u.is_staff, login_url='login')
+@staff_required
 def patient_list(request):
     patients = Patient.objects.all()
     return render(request, 'fitcare/patient_list.html', {'patients': patients})
-
+@staff_required
 def patient_add(request):
     if request.method == 'POST':
         form = PatientForm(request.POST)
@@ -18,7 +20,7 @@ def patient_add(request):
     else:
         form = PatientForm()
     return render(request, 'fitcare/patient_form.html', {'form': form})
-
+@staff_required
 def patient_edit(request, pk):
     patient = get_object_or_404(Patient, pk=pk)
     if request.method == 'POST':
@@ -29,16 +31,18 @@ def patient_edit(request, pk):
     else:
         form = PatientForm(instance=patient)
     return render(request, 'fitcare/patient_form.html', {'form': form})
-
+@staff_required
 def patient_delete(request, pk):
     patient = get_object_or_404(Patient, pk=pk)
     if request.method == 'POST':
         patient.delete()
         return redirect('patient_list')
     return render(request, 'fitcare/patient_confirm_delete.html', {'patient': patient})
+@login_required
 def doctor_list(request):
     doctors = Doctor.objects.all()
     return render(request, 'fitcare/doctor_list.html', {'doctors': doctors})
+@staff_required
 def doctor_add(request):
     if request.method == 'POST':
         form = DoctorForm(request.POST)
@@ -48,6 +52,7 @@ def doctor_add(request):
     else:
         form = DoctorForm()
     return render(request, 'fitcare/doctor_form.html', {'form': form})
+@staff_required
 def appointment_list(request):
     appointments = Appointment.objects.select_related('patient', 'doctor')
     return render(request, 'fitcare/appointment_list.html', {'appointments': appointments})
@@ -125,3 +130,7 @@ def home_redirect(request):
     if Patient.objects.filter(user=request.user).exists():
         return redirect('patient_dashboard')
     return redirect('patient_list')
+def home(request):
+    if request.user.is_authenticated:
+        return redirect('home_redirect')
+    return render(request, 'fitcare/home.html')

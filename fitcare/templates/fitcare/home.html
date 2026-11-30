@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FitCare - Medical Management</title>
+    <link rel="stylesheet" href="{% static 'fitcare/style.css' %}">
+</head>
+<body>
+    {% include 'fitcare/navbar.html' %}
+    <div class="container">
+        <div class="hero">
+            <h1>Welcome to FitCare</h1>
+            <p>A simple medical management system. Book appointments, manage patients and keep everything in one place.</p>
+            <a class="btn" href="{% url 'login' %}">Login</a>
+            <a class="btn btn-light" href="{% url 'register_patient' %}">Register as Patient</a>
+            <a class="btn btn-light" href="{% url 'register_doctor' %}">Register as Doctor</a>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <h3>For Patients</h3>
+                <p>Register, book appointments with doctors, and see all your visits in one dashboard.</p>
+            </div>
+            <div class="feature">
+                <h3>For Doctors</h3>
+                <p>See your appointments and mark them completed after each visit.</p>
+            </div>
+            <div class="feature">
+                <h3>For Admin</h3>
+                <p>Manage all patients, doctors and appointments from one place.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,8 +1,19 @@
 <div class="topbar">
-    <span class="brand">FitCare</span>
-    <a class="{% if request.resolver_match.url_name == 'patient_list' %}active{% endif %}" href="{% url 'patient_list' %}">Patients</a>
-    <a class="{% if request.resolver_match.url_name == 'doctor_list' %}active{% endif %}" href="{% url 'doctor_list' %}">Doctors</a>
-    <a class="{% if request.resolver_match.url_name == 'appointment_list' %}active{% endif %}" href="{% url 'appointment_list' %}">Appointments</a>
+    <a class="brand" href="{% url 'home_redirect' %}">FitCare</a>
+
+    {% if user.is_authenticated %}
+        {% if user.is_staff %}
+            <a class="{% if request.resolver_match.url_name == 'patient_list' %}active{% endif %}" href="{% url 'patient_list' %}">Patients</a>
+            <a class="{% if request.resolver_match.url_name == 'doctor_list' %}active{% endif %}" href="{% url 'doctor_list' %}">Doctors</a>
+            <a class="{% if request.resolver_match.url_name == 'appointment_list' %}active{% endif %}" href="{% url 'appointment_list' %}">Appointments</a>
+            <a href="/admin/">Admin</a>
+        {% elif user.doctor %}
+            <a class="{% if request.resolver_match.url_name == 'doctor_dashboard' %}active{% endif %}" href="{% url 'doctor_dashboard' %}">My Dashboard</a>
+        {% elif user.patient %}
+            <a class="{% if request.resolver_match.url_name == 'patient_dashboard' %}active{% endif %}" href="{% url 'patient_dashboard' %}">My Dashboard</a>
+            <a class="{% if request.resolver_match.url_name == 'appointment_add' %}active{% endif %}" href="{% url 'appointment_add' %}">Book Appointment</a>
+        {% endif %}
+    {% endif %}
 
     <div class="topbar-right">
         {% if user.is_authenticated %}
