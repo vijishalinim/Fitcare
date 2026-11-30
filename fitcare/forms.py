@@ -48,3 +48,11 @@ class DoctorRegisterForm(UserCreationForm):
             phone=self.cleaned_data['phone'],
         )
         return user
+class PatientBookingForm(forms.ModelForm):
+    class Meta:
+        model = Appointment
+        fields = ['doctor', 'date', 'time', 'reason']
+        widgets = {
+            'date': forms.DateInput(attrs={'type': 'date'}),
+            'time': forms.TimeInput(attrs={'type': 'time'}),
+        }
