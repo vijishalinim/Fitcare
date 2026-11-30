@@ -3,6 +3,7 @@ from .models import Patient,Doctor,Appointment
 from .forms import PatientForm, DoctorForm, AppointmentForm
 from django.contrib.auth import login
 from .forms import PatientRegisterForm, DoctorRegisterForm
+from django.contrib.auth.decorators import login_required
 
 def patient_list(request):
     patients = Patient.objects.all()
@@ -81,3 +82,22 @@ def register_doctor(request):
     else:
         form = DoctorRegisterForm()
     return render(request, 'fitcare/register.html', {'form': form, 'title': 'Doctor Registration'})
+@login_required
+def doctor_dashboard(request):
+    doctor = Doctor.objects.filter(user=request.user).first()
+    if doctor is None:
+        # logged in, but not a doctor (for example a patient)
+        return redirect('patient_list')
+    appointments = Appointment.objects.filter(doctor=doctor).order_by('date', 'time')
+    return render(request, 'fitcare/doctor_dashboard.html', {
+        'doctor': doctor,
+        'appointments': appointments,
+    })
+@login_required
+def appointment_complete(request, pk):
+    doctor = Doctor.objects.filter(user=request.user).first()
+    appointment = get_object_or_404(Appointment, pk=pk, doctor=doctor)
+    if request.method == 'POST':
+        appointment.status = 'completed'
+        appointment.save()
+    return redirect('doctor_dashboard')

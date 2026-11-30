@@ -14,4 +14,6 @@ urlpatterns = [
     path('register/doctor/', views.register_doctor, name='register_doctor'),
     path('login/', auth_views.LoginView.as_view(template_name='fitcare/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('doctor/dashboard/', views.doctor_dashboard, name='doctor_dashboard'),
+    path('appointments/<int:pk>/complete/', views.appointment_complete, name='appointment_complete'),
 ]
