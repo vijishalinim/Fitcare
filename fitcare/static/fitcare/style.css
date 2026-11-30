@@ -1,10 +1,13 @@
 * { box-sizing: border-box; }
 body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #eef3f9; color: #1f2937; }
 
-.topbar { background: linear-gradient(90deg, #0d6efd, #0a3fa8); padding: 0 28px; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-.brand { color: white; font-size: 22px; font-weight: 700; margin-right: 28px; padding: 16px 0; }
+.topbar { background: linear-gradient(90deg, #0d6efd, #0a3fa8); padding: 0 28px; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.brand { color: white; font-size: 22px; font-weight: 700; margin-right: 24px; padding: 16px 0; }
 .topbar a { color: #dbe8ff; text-decoration: none; font-weight: 500; padding: 18px 14px; }
 .topbar a:hover, .topbar a.active { color: white; background: rgba(255,255,255,0.15); }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.welcome { color: white; font-weight: 600; margin-right: 10px; }
+.logout-form { margin: 0; }
 
 .container { max-width: 1000px; margin: 28px auto; padding: 28px; background: white; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
 .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
@@ -31,11 +34,11 @@ tr:hover td { background: #f7faff; }
 
 form p { margin: 16px 0; }
 form label { display: block; font-weight: 600; margin-bottom: 6px; }
-form input[type=text], form input[type=number], form input[type=date], form input[type=time], form select, form textarea {
+form input[type=text], form input[type=number], form input[type=date], form input[type=time],
+form input[type=password], form select, form textarea {
     width: 100%; max-width: 420px; padding: 10px; border: 1px solid #c4cdd8; border-radius: 8px; font-size: 14px;
 }
 form input:focus, form select:focus, form textarea:focus { outline: 2px solid #9ec5fe; border-color: #0d6efd; }
+.helptext { display: block; font-size: 12px; color: #6b7280; margin-top: 4px; }
+.errorlist { color: #b91c1c; list-style: none; padding: 0; margin: 4px 0; font-size: 13px; }
 .actions { margin-top: 22px; }
-.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.welcome { color: white; font-weight: 600; margin-right: 8px; }
-.logout-form { margin: 0; }
