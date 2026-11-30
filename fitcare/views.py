@@ -66,7 +66,7 @@ def register_patient(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            return redirect('patient_list')
+            return redirect('home_redirect')
     else:
         form = PatientRegisterForm()
     return render(request, 'fitcare/register.html', {'form': form, 'title': 'Patient Registration'})
@@ -78,7 +78,7 @@ def register_doctor(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            return redirect('doctor_list')
+            return redirect('home_redirect')
     else:
         form = DoctorRegisterForm()
     return render(request, 'fitcare/register.html', {'form': form, 'title': 'Doctor Registration'})
@@ -101,3 +101,21 @@ def appointment_complete(request, pk):
         appointment.status = 'completed'
         appointment.save()
     return redirect('doctor_dashboard')
+@login_required
+def patient_dashboard(request):
+    patient = Patient.objects.filter(user=request.user).first()
+    if patient is None:
+        # logged in, but not a patient (for example a doctor)
+        return redirect('doctor_dashboard')
+    appointments = Appointment.objects.filter(patient=patient).order_by('-date', '-time')
+    return render(request, 'fitcare/patient_dashboard.html', {
+        'patient': patient,
+        'appointments': appointments,
+    })
+@login_required
+def home_redirect(request):
+    if Doctor.objects.filter(user=request.user).exists():
+        return redirect('doctor_dashboard')
+    if Patient.objects.filter(user=request.user).exists():
+        return redirect('patient_dashboard')
+    return redirect('patient_list')

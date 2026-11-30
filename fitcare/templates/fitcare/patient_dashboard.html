@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Dashboard - FitCare</title>
+    <link rel="stylesheet" href="{% static 'fitcare/style.css' %}">
+</head>
+<body>
+    {% include 'fitcare/navbar.html' %}
+    <div class="container">
+        <div class="header">
+            <h1>Welcome, {{ patient.name }}</h1>
+            <a class="btn" href="{% url 'appointment_add' %}">+ Book Appointment</a>
+        </div>
+        <p>Age: <strong>{{ patient.age }}</strong> &nbsp;|&nbsp; Phone: <strong>{{ patient.phone }}</strong></p>
+
+        <h2>My Appointments</h2>
+        <table>
+            <tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+            {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment.doctor.name }}</td>
+                <td>{{ appointment.date }}</td>
+                <td>{{ appointment.time }}</td>
+                <td>
+                    {% if appointment.status == 'completed' %}
+                    <span class="badge badge-green">{{ appointment.get_status_display }}</span>
+                    {% elif appointment.status == 'cancelled' %}
+                    <span class="badge badge-red">{{ appointment.get_status_display }}</span>
+                    {% else %}
+                    <span class="badge badge-blue">{{ appointment.get_status_display }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="empty">No appointments yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
