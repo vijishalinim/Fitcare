@@ -1,7 +1,15 @@
-from django.urls import path
+from django.urls import path,include
 from . import views
 from django.contrib.auth import views as auth_views
+from rest_framework.routers import DefaultRouter
+from .api import PatientViewSet, DoctorViewSet, AppointmentViewSet
+
+router = DefaultRouter()
+router.register('patients', PatientViewSet, basename='patient')
+router.register('doctors', DoctorViewSet, basename='doctor')
+router.register('appointments', AppointmentViewSet, basename='appointment')
 urlpatterns = [
+    path('manage/', views.admin_dashboard, name='admin_dashboard'),
     path('patients/',views.patient_list,name='patient_list'),
     path('patients/add/', views.patient_add, name='patient_add'),
     path('patients/<int:pk>/edit/', views.patient_edit, name='patient_edit'),
@@ -19,4 +27,6 @@ urlpatterns = [
     path('dashboard/', views.patient_dashboard, name='patient_dashboard'),
     path('home/', views.home_redirect, name='home_redirect'),
     path('', views.home, name='home'),
+    path('symptom-helper/', views.symptom_helper, name='symptom_helper'),
+    path('api/', include(router.urls)),
 ]

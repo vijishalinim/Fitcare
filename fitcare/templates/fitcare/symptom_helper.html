@@ -1,0 +1,34 @@
+{% extends 'fitcare/base.html' %}
+{% block title %}Symptom Helper{% endblock %}
+{% block content %}
+<div class="header"><h1><i class="bi bi-stars"></i> Symptom Helper</h1></div>
+<p>Describe how you feel and we will suggest which type of doctor to see.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <textarea name="symptoms" rows="4" placeholder="Example: I have a headache and feel dizzy since morning">{{ text }}</textarea>
+    <div class="actions"><button type="submit"><i class="bi bi-search-heart"></i> Suggest a doctor</button></div>
+</form>
+
+{% if emergency %}
+<div class="alert alert-emergency"><strong>This may be serious.</strong> If you have severe symptoms, go to the nearest hospital or call your local emergency number now. Do not wait for an appointment.</div>
+{% endif %}
+
+{% if suggestions %}
+<h2>Suggested doctor type</h2>
+<div class="suggest-list">
+    {% for item in suggestions %}
+    <div class="suggest-card">
+        <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+        <div>
+            <h3>{{ item.specialty }}</h3>
+            {% if item.matched %}<p class="label">Matched: {{ item.matched|join:", " }}</p>{% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<a class="btn" href="{% url 'appointment_add' %}"><i class="bi bi-calendar-plus"></i> Book Appointment</a>
+{% endif %}
+
+<p class="disclaimer"><i class="bi bi-info-circle"></i> This gives general guidance only and is not a medical diagnosis. Please consult a doctor.</p>
+{% endblock %}

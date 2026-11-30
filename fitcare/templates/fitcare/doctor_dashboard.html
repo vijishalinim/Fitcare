@@ -1,51 +1,50 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Doctor Dashboard - FitCare</title>
-    <link rel="stylesheet" href="{% static 'fitcare/style.css' %}">
-</head>
-<body>
-    {% include 'fitcare/navbar.html' %}
-    <div class="container">
-        <div class="header">
-            <h1>Welcome, Dr. {{ doctor.name }}</h1>
-        </div>
-        <p>Specialization: <strong>{{ doctor.specialization }}</strong> &nbsp;|&nbsp; Phone: <strong>{{ doctor.phone }}</strong></p>
+{% extends 'fitcare/base.html' %}
 
-        <h2>My Appointments</h2>
-        <table>
-            <tr><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Action</th></tr>
-            {% for appointment in appointments %}
-            <tr>
-                <td>{{ appointment.patient.name }}</td>
-                <td>{{ appointment.date }}</td>
-                <td>{{ appointment.time }}</td>
-                <td>{{ appointment.reason }}</td>
-                <td>
-                    {% if appointment.status == 'completed' %}
-                    <span class="badge badge-green">{{ appointment.get_status_display }}</span>
-                    {% elif appointment.status == 'cancelled' %}
-                    <span class="badge badge-red">{{ appointment.get_status_display }}</span>
-                    {% else %}
-                    <span class="badge badge-blue">{{ appointment.get_status_display }}</span>
-                    {% endif %}
-                </td>
-                <td>
-                    {% if appointment.status == 'scheduled' %}
-                    <form method="post" action="{% url 'appointment_complete' appointment.pk %}">
-                        {% csrf_token %}
-                        <button type="submit" class="btn-sm">Mark completed</button>
-                    </form>
-                    {% endif %}
-                </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="6" class="empty">No appointments yet.</td></tr>
-            {% endfor %}
-        </table>
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="banner">
+    <div>
+        <h1>Welcome, Dr. {{ doctor.name }}</h1>
+        <p>{{ doctor.specialization }} &nbsp;•&nbsp; Phone {{ doctor.phone }}</p>
     </div>
-</body>
-</html>
+</div>
+
+<div class="stats">
+    <div class="stat"><div class="number">{{ total_count }}</div><div class="label">Total appointments</div></div>
+    <div class="stat"><div class="number">{{ upcoming_count }}</div><div class="label">Upcoming</div></div>
+    <div class="stat"><div class="number">{{ completed_count }}</div><div class="label">Completed</div></div>
+</div>
+
+<h2>My Appointments</h2>
+<table>
+    <tr><th>Patient</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Action</th></tr>
+    {% for appointment in appointments %}
+    <tr>
+        <td>{{ appointment.patient.name }}</td>
+        <td>{{ appointment.date }}</td>
+        <td>{{ appointment.time }}</td>
+        <td>{{ appointment.reason }}</td>
+        <td>
+            {% if appointment.status == 'completed' %}
+            <span class="badge badge-green">{{ appointment.get_status_display }}</span>
+            {% elif appointment.status == 'cancelled' %}
+            <span class="badge badge-red">{{ appointment.get_status_display }}</span>
+            {% else %}
+            <span class="badge badge-blue">{{ appointment.get_status_display }}</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if appointment.status == 'scheduled' %}
+            <form method="post" action="{% url 'appointment_complete' appointment.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-sm">Mark completed</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" class="empty">No appointments yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

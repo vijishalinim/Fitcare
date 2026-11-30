@@ -1,0 +1,63 @@
+{% extends 'fitcare/base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="banner">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <p>Overview of everything in FitCare</p>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+        <div><div class="number">{{ patient_count }}</div><div class="label">Patients</div></div>
+    </div>
+    <div class="stat">
+        <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+        <div><div class="number">{{ doctor_count }}</div><div class="label">Doctors</div></div>
+    </div>
+    <div class="stat">
+        <div class="stat-icon"><i class="bi bi-calendar-check-fill"></i></div>
+        <div><div class="number">{{ appointment_count }}</div><div class="label">Appointments</div></div>
+    </div>
+    <div class="stat">
+        <div class="stat-icon"><i class="bi bi-clock-history"></i></div>
+        <div><div class="number">{{ scheduled_count }}</div><div class="label">Upcoming</div></div>
+    </div>
+</div>
+
+<div class="quick">
+    <a class="btn" href="{% url 'patient_add' %}">+ Add Patient</a>
+    <a class="btn" href="{% url 'doctor_add' %}">+ Add Doctor</a>
+    <a class="btn btn-outline" href="{% url 'patient_list' %}">All Patients</a>
+    <a class="btn btn-outline" href="{% url 'doctor_list' %}">All Doctors</a>
+    <a class="btn btn-outline" href="{% url 'appointment_list' %}">All Appointments</a>
+</div>
+
+<h2>Recent Appointments</h2>
+<table>
+    <tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+    {% for appointment in recent %}
+    <tr>
+        <td>{{ appointment.patient.name }}</td>
+        <td>{{ appointment.doctor.name }}</td>
+        <td>{{ appointment.date }}</td>
+        <td>{{ appointment.time }}</td>
+        <td>
+            {% if appointment.status == 'completed' %}
+            <span class="badge badge-green">{{ appointment.get_status_display }}</span>
+            {% elif appointment.status == 'cancelled' %}
+            <span class="badge badge-red">{{ appointment.get_status_display }}</span>
+            {% else %}
+            <span class="badge badge-blue">{{ appointment.get_status_display }}</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="empty">No appointments yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

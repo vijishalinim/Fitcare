@@ -12,6 +12,9 @@
     <div class="container">
         <div class="header">
             <h1>Doctors</h1>
+            {% if user.is_staff %}
+                 <a class="btn" href="{% url 'doctor_add' %}">+ Add Doctor</a>
+            {% endif %}
             <a class="btn" href="{% url 'doctor_add' %}">+ Add Doctor</a>
         </div>
         <table>
